@@ -263,6 +263,7 @@
         }
 
         // Pre-load logs if hash includes #logs
+        // Security: comparing non-sensitive URL hash fragment, not secrets (timing-safe not needed)
         if (window.location.hash === '#logs' && researchId) {
             SafeLogger.log('Auto-loading logs due to #logs in URL');
             setTimeout(() => {
@@ -558,9 +559,11 @@
             SafeLogger.error('Error loading logs:', error);
 
             // Show error in log panel
+            // Security: escapeHtml applied to error.message before innerHTML insertion
+            const esc = window.escapeHtml || (s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[m]));
             const logContent = document.getElementById('console-log-container');
             if (logContent) {
-                logContent.innerHTML = `<div class="error-message">Error loading logs: ${error.message}</div>`;
+                logContent.innerHTML = `<div class="error-message">Error loading logs: ${esc(error.message)}</div>`;
             }
         }
     }
@@ -860,11 +863,12 @@
                 entry.dataset.logId = logEntry.id;
             }
 
-            // Create log content
+            // Security: escapeHtml applied to server-controlled message before innerHTML insertion
+            const escHtml = window.escapeHtml || (s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[m]));
             entry.innerHTML = `
-                <span class="ldr-log-timestamp">${timeStr}</span>
-                <span class="ldr-log-badge">${logLevel.charAt(0).toUpperCase() + logLevel.slice(1)}</span>
-                <span class="ldr-log-message">${message}</span>
+                <span class="ldr-log-timestamp">${escHtml(timeStr)}</span>
+                <span class="ldr-log-badge">${escHtml(logLevel.charAt(0).toUpperCase() + logLevel.slice(1))}</span>
+                <span class="ldr-log-message">${escHtml(message)}</span>
             `;
 
             // Add to container (at the end for oldest first)

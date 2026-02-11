@@ -85,6 +85,7 @@ def open_file_location(file_path: str) -> bool:
         if sys.platform == "win32":
             os.startfile(folder)
         elif sys.platform == "darwin":  # macOS
+            # Security: subprocess with list args (no shell injection); path validated by PathValidator above
             result = subprocess.run(
                 ["open", folder], capture_output=True, text=True
             )
@@ -92,6 +93,7 @@ def open_file_location(file_path: str) -> bool:
                 logger.error(f"Failed to open folder on macOS: {result.stderr}")
                 return False
         else:  # Linux
+            # Security: subprocess with list args (no shell injection); path validated by PathValidator above
             result = subprocess.run(
                 ["xdg-open", folder], capture_output=True, text=True
             )

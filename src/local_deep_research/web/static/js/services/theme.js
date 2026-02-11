@@ -343,6 +343,7 @@
         const storedTheme = getCurrentTheme();
 
         // Validate stored theme (in case localStorage was corrupted)
+        // Security: comparing non-sensitive theme names, not passwords or tokens (timing-safe not needed)
         const validatedTheme = VALID_THEMES.includes(storedTheme) ? storedTheme : 'hashed';
         if (validatedTheme !== storedTheme) {
             SafeLogger.warn('Invalid stored theme, resetting to hashed');

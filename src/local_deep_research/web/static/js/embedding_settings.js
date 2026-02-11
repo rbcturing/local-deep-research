@@ -162,15 +162,17 @@ function renderSavedDefaults(settings) {
         'openai': 'OpenAI API'
     };
     const providerLabel = providerLabels[settings.embedding_provider] || settings.embedding_provider;
+    // Security: escapeHtml applied to API-controlled settings before innerHTML insertion
+    const esc = window.escapeHtml || (s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[m]));
 
     container.innerHTML = `
         <div class="ldr-info-item">
             <span class="ldr-info-label">Provider:</span>
-            <span class="ldr-info-value">${providerLabel}</span>
+            <span class="ldr-info-value">${esc(providerLabel)}</span>
         </div>
         <div class="ldr-info-item">
             <span class="ldr-info-label">Embedding Model:</span>
-            <span class="ldr-info-value">${settings.embedding_model}</span>
+            <span class="ldr-info-value">${esc(settings.embedding_model)}</span>
         </div>
         <div class="ldr-info-item">
             <span class="ldr-info-label">Chunk Size:</span>

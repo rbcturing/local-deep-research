@@ -122,9 +122,10 @@ class SubscriptionManager {
         this.folders.forEach(folder => {
             const li = document.createElement('li');
             li.className = 'nav-item';
+            // Security: escapeHtml applied to folder.name and folder.icon before innerHTML insertion
             li.innerHTML = `
-                <button class="nav-link" data-folder="${folder.name}" type="button">
-                    ${folder.icon || '📁'} ${folder.name}
+                <button class="nav-link" data-folder="${this.escapeHtml(folder.name)}" type="button">
+                    ${this.escapeHtml(folder.icon || '📁')} ${this.escapeHtml(folder.name)}
                     <span class="badge bg-secondary ms-1">${folder.item_count || 0}</span>
                 </button>
             `;
@@ -244,13 +245,14 @@ class SubscriptionManager {
                                 <select class="form-select" id="edit-folder">
                                     <option value="">No folder</option>
                                     ${this.folders.map(f =>
-            `<option value="${f.name}" ${subscription.folder === f.name ? 'selected' : ''}>${f.name}</option>`
+            // Security: escapeHtml applied to folder name in option value and text
+            `<option value="${this.escapeHtml(f.name)}" ${subscription.folder === f.name ? 'selected' : ''}>${this.escapeHtml(f.name)}</option>`
         ).join('')}
                                 </select>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Notes</label>
-                                <textarea class="ldr-form-control" id="edit-notes" rows="2">${subscription.notes || ''}</textarea>
+                                <textarea class="ldr-form-control" id="edit-notes" rows="2">${this.escapeHtml(subscription.notes || '')}</textarea>
                             </div>
                         </div>
                         <div class="modal-footer">

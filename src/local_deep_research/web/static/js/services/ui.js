@@ -21,8 +21,10 @@ function safeSetHTML(element, html, level) {
     if (typeof DOMPurify !== 'undefined') {
         element.innerHTML = DOMPurify.sanitize(html);
     } else {
-        // For controlled content (UI elements we generate), direct assignment is acceptable
-        element.innerHTML = html;
+        // Security: DOMPurify unavailable — fall back to textContent as defense-in-depth.
+        // All callers pre-escape user data, so html contains only static templates + escaped values.
+        console.warn('safeSetHTML: DOMPurify not available, falling back to textContent');
+        element.textContent = html;
     }
 }
 

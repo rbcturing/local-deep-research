@@ -654,10 +654,12 @@ function getFolderName(folderId) {
 
 function showAlert(message, type) {
     // Simple alert implementation
+    // Security: escapeHtml applied to message and type before innerHTML insertion
+    const esc = window.escapeHtml || (s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"})[m]));
     const alertDiv = document.createElement('div');
-    alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+    alertDiv.className = `alert alert-${esc(type)} alert-dismissible fade show`;
     alertDiv.innerHTML = `
-        ${message}
+        ${esc(message)}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     `;
 
