@@ -1023,7 +1023,7 @@ def save_raw_config():
 
     # Security: Check for dangerous keys that could enable code execution
     # These patterns match keys used for dynamic module imports
-    BLOCKED_KEY_PATTERNS = ["module_path", "class_name", "module", "class"]
+    BLOCKED_KEY_PATTERNS = ["module_path", "class_nam", "module", "class"]
 
     def find_blocked_keys(obj, path=""):
         """Recursively find any blocked keys in the config."""

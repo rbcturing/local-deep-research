@@ -215,9 +215,6 @@ class SearchCache:
         Returns:
             True if successfully cached
         """
-        if not results:  # Don't cache empty results
-            return False
-
         query_hash = self._get_query_hash(query, search_engine)
         current_time = int(time.time())
         expires_at = current_time + (ttl or self.default_ttl)

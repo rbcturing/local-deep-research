@@ -58,7 +58,6 @@ class PathValidator:
         base_dir = Path(base_dir).resolve()
 
         try:
-            # safe_join returns None if the path tries to escape base_dir
             safe_path = safe_join(str(base_dir), user_input)
 
             if safe_path is None:

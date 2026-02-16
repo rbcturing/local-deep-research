@@ -84,7 +84,6 @@ def get_setting_from_snapshot(
                     value[k] = v
 
     if value is not None:
-        # Extract value from dict structure if needed
         return value
 
     # Check if we have a settings context in this thread

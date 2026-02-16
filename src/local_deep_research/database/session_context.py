@@ -206,6 +206,11 @@ def ensure_db_session(view_func: Callable) -> Callable:
             logger.exception(
                 f"Failed to ensure database session for {username}"
             )
+            from flask import make_response
+            return make_response(
+                '{"error": "Database session unavailable"}', 503,
+                {"Content-Type": "application/json"}
+            )
 
         return view_func(*args, **kwargs)
 
