@@ -109,13 +109,16 @@ class ErrorReporter:
         """
         error_message = str(error_message).lower()
 
-        for category, patterns in self.error_patterns.items():
-            for pattern in patterns:
-                if re.search(pattern.lower(), error_message):
-                    logger.debug(
-                        f"Categorized error as {category.value}: {pattern}"
-                    )
-                    return category
+        try:
+            for category, patterns in self.error_patterns.items():
+                for pattern in patterns:
+                    if re.search(pattern.lower(), error_message):
+                        logger.debug(
+                            f"Categorized error as {category.value}: {pattern}"
+                        )
+                        return category
+        except Exception:
+            logger.debug("Error during pattern matching in categorize_error")
 
         return ErrorCategory.UNKNOWN_ERROR
 

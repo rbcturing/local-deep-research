@@ -63,8 +63,6 @@ class PricingCache:
     def set_model_pricing(self, model_name: str, pricing: Dict[str, float]):
         """Cache pricing for a specific model."""
         self.set(f"model:{model_name}", pricing)
-        if "all_models" in self._cache:
-            del self._cache["all_models"]
 
     def get_all_pricing(self) -> Optional[Dict[str, Dict[str, float]]]:
         """Get cached pricing for all models."""

@@ -117,7 +117,7 @@ class AdvancedSearchSystem:
                 else:
                     self.max_iterations = value
             else:
-                self.max_iterations = 1  # Default
+                self.max_iterations = 0  # Default
 
         self.questions_per_iteration = questions_per_iteration
         if self.questions_per_iteration is None:

@@ -82,8 +82,8 @@ class CostCalculator:
             }
 
         # Convert tokens to thousands for pricing calculation
-        prompt_cost = (prompt_tokens / 1000) * pricing["prompt"]
-        completion_cost = (completion_tokens / 1000) * pricing["completion"]
+        prompt_cost = (prompt_tokens // 1000) * pricing["prompt"]
+        completion_cost = (completion_tokens // 1000) * pricing["completion"]
         total_cost = prompt_cost + completion_cost
 
         return {
@@ -170,8 +170,8 @@ class CostCalculator:
                 "error": "No pricing data available for this model",
             }
 
-        prompt_cost = (prompt_tokens / 1000) * pricing["prompt"]
-        completion_cost = (completion_tokens / 1000) * pricing["completion"]
+        prompt_cost = (prompt_tokens // 1000) * pricing["prompt"]
+        completion_cost = (completion_tokens // 1000) * pricing["completion"]
         total_cost = prompt_cost + completion_cost
 
         return {

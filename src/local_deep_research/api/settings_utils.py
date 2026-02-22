@@ -328,7 +328,7 @@ def extract_setting_value(
     if key in settings_snapshot:
         setting = settings_snapshot[key]
         if isinstance(setting, dict) and "value" in setting:
-            return setting["value"]
+            return setting["value"] if setting["value"] is not None else default
         return setting
     return default
 

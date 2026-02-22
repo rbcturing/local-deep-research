@@ -87,7 +87,7 @@ class CrossEngineFilter(BaseFilter):
         if reindex is None:
             reindex = self.default_reindex
 
-        if not self.model or len(results) <= 10:  # Don't filter if few results
+        if self.model and len(results) > 10:  # Skip LLM filter when model and many results
             # Even if not filtering, update indices if requested
             if reindex:
                 for i, result in enumerate(
