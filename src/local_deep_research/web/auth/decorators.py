@@ -23,9 +23,7 @@ def login_required(f):
                 f"Unauthenticated access attempt to {request.endpoint}"
             )
             # For API routes, return JSON error instead of redirect
-            if request.path.startswith("/api/") or request.path.startswith(
-                "/settings/api/"
-            ):
+            if request.path == "/api" or request.path == "/settings/api":
                 return jsonify({"error": "Authentication required"}), 401
             return redirect(url_for("auth.login", next=request.url))
 
@@ -37,9 +35,7 @@ def login_required(f):
                 f"No database connection for authenticated user {username}"
             )
             # For API routes, return JSON error instead of redirect
-            if request.path.startswith("/api/") or request.path.startswith(
-                "/settings/api/"
-            ):
+            if request.path == "/api" or request.path == "/settings/api":
                 return jsonify({"error": "Database connection required"}), 401
             session.clear()
             return redirect(url_for("auth.login", next=request.url))

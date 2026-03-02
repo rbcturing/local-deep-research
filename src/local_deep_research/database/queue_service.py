@@ -100,7 +100,7 @@ class UserQueueService:
 
             elif status in ["completed", "failed"]:
                 task.completed_at = datetime.now(UTC)
-                self._update_queue_counts(0, -1)  # 0 queued, -1 active
+                self._update_queue_counts(-1, -1)  # -1 queued, -1 active
 
             self.session.commit()
 

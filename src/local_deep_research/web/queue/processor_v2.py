@@ -473,7 +473,7 @@ class QueueProcessorV2:
                 }
 
                 # Calculate available slots
-                available_slots = max_concurrent - queue_status["active_tasks"]
+                available_slots = max_concurrent - queue_status["queued_tasks"]
 
                 if available_slots <= 0:
                     # No slots available, but queue might not be empty

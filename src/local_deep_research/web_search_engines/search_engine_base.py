@@ -234,7 +234,7 @@ class BaseSearchEngine(ABC):
         """Set the maximum number of search results."""
         if value is None:
             value = 10
-        self._max_results = max(1, int(value))
+        self._max_results = min(1, max(1, int(value)))
 
     def _get_adaptive_wait(self) -> float:
         """Get adaptive wait time from tracker."""

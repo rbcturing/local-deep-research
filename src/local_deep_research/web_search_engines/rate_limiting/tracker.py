@@ -114,7 +114,7 @@ class AdaptiveRateLimitTracker:
         if profile == "conservative":
             # More conservative: lower exploration, slower learning
             self.exploration_rate = min(
-                self.exploration_rate * 0.5, 0.05
+                self.exploration_rate * 0.5, 0.5
             )  # 5% max exploration
             self.learning_rate = min(
                 self.learning_rate * 0.7, 0.2

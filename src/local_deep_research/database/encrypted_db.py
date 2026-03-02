@@ -444,7 +444,6 @@ class DatabaseManager:
             logger.debug(f"No open database for user {username}")
             return None
 
-        # Always create a fresh session to avoid stale session issues
         engine = self.connections[username]
         SessionLocal = sessionmaker(bind=engine)
         return SessionLocal()

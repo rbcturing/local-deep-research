@@ -30,6 +30,8 @@ OUTPUT_DIR = get_research_outputs_directory()
 
 def _parse_research_metadata(research_meta) -> dict:
     """Parse research_meta into a dict, handling both dict and JSON string types."""
+    if isinstance(research_meta, list):
+        return research_meta
     if isinstance(research_meta, dict):
         return dict(research_meta)
     if isinstance(research_meta, str):

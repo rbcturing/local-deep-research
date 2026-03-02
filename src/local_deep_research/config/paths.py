@@ -26,7 +26,7 @@ def get_data_directory() -> Path:
     """
     # Check for explicit override via environment variable
     custom_path = os.getenv("LDR_DATA_DIR")
-    if custom_path:
+    if custom_path is not None:
         data_dir = Path(custom_path)
         logger.debug(
             f"Using custom data directory from LDR_DATA_DIR: {data_dir}"
